@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nadjlieth Ezekiel J. Caba , Academic Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   TOKENS , Minutes to Midnight palette
+═══════════════════════════════════════ */
+:root {
+  --bg:           #0a0a0c;
+  --bg-raised:    #0f0f12;
+  --bg-card:      #131318;
+  --bg-hover:     #18181f;
+  --border:       #222228;
+  --border-light: #2e2e38;
+  --muted:        #3d3d4d;
+  --dim:          #6b6b80;
+  --fog:          #9494a8;
+  --text:         #dcdce8;
+  --bright:       #f0f0f8;
+  --ember:        #c0441a;   /* burnt red-orange , MTM fire */
+  --ember-dim:    #7a2a10;
+  --ember-glow:   rgba(192,68,26,0.15);
+  --slate:        #4e6f8a;   /* washed slate-blue haze */
+  --slate-dim:    #2e4455;
+  --gold:         #b89a5a;   /* subtle academic gold */
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ═══════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════ */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ember); }
+
+/* ═══════════════════════════════════
+   MASTHEAD
+═══════════════════════════════════ */
+.masthead {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+/* atmospheric layers */
+.masthead-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 110%, rgba(78,111,138,0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 35% 35% at 15% 55%, rgba(192,68,26,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 85% 35%, rgba(78,111,138,0.05) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* scanlines */
+.masthead-scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 3px,
+    rgba(255,255,255,0.008) 3px, rgba(255,255,255,0.008) 4px
+  );
+  pointer-events: none;
+}
+
+.masthead-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem 4rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* journal vol label */
+.mh-journal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.2s forwards;
+}
+
+.mh-journal::before,
+.mh-journal::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--border-light);
+}
+
+/* rule above name */
+.mh-rule-top {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--ember));
+  margin: 0 auto 2rem;
+  opacity: 0;
+  animation: fadeIn 1s ease 0.5s forwards;
+}
+
+.mh-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--bright);
+  opacity: 0;
+  animation: fadeUp 1.2s ease 0.6s forwards;
+}
+
+.mh-name .middle-name {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ember);
+  font-size: 0.88em;
+  letter-spacing: 0.04em;
+}
+
+.mh-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.5rem auto;
+  width: 320px;
+  opacity: 0;
+  animation: fadeIn 1s ease 1s forwards;
+}
+
+.mh-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+
+.mh-divider-diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--ember);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.mh-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--slate);
+  line-height: 2;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.1s forwards;
+}
+
+.mh-abstract {
+  max-width: 560px;
+  margin: 2.5rem auto 0;
+  font-size: 0.97rem;
+  line-height: 1.85;
+  color: var(--fog);
+  font-style: italic;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.3s forwards;
+  border-left: 2px solid var(--border-light);
+  border-right: 2px solid var(--border-light);
+  padding: 1rem 1.5rem;
+}
+
+/* masthead footer bar */
+.masthead-footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  opacity: 0;
+  animation: fadeIn 1s ease 1.6s forwards;
+}
+
+.mf-stat {
+  padding: 1.5rem 2rem;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.mf-stat:last-child { border-right: none; }
+
+.mf-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--ember);
+  line-height: 1;
+}
+
+.mf-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ═══════════════════════════════════
+   PRIMARY NAV
+═══════════════════════════════════ */
+.primary-nav {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background: rgba(10,10,12,0.96);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: stretch;
+}
+
+.pn-brand {
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.pn-brand-mark {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--ember);
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pn-brand-mark span {
+  transform: rotate(-45deg);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.7rem;
+  color: var(--ember);
+  font-weight: 600;
+}
+
+.pn-brand-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+  line-height: 1.4;
+}
+
+.pn-tabs {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  flex: 1;
+}
+
+.pn-tab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding: 0 1.5rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.25s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pn-tab-num {
+  font-size: 0.48rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.pn-tab:hover { color: var(--text); }
+.pn-tab:hover .pn-tab-num { color: var(--ember); }
+
+.pn-tab.active {
+  color: var(--bright);
+  border-bottom-color: var(--ember);
+}
+
+.pn-tab.active .pn-tab-num { color: var(--ember); }
+
+/* ═══════════════════════════════════
+   SECTION SHELL
+═══════════════════════════════════ */
+.section { display: none; }
+.section.active { display: block; }
+
+.section-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 2.5rem;
+}
+
+/* section heading , academic style */
+.sec-heading {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 4rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sec-index {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--border-light);
+  user-select: none;
+}
+
+.sec-head-right { padding-top: 0.5rem; }
+
+.sec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ember);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--bright);
+  line-height: 1.1;
+}
+
+.sec-subtitle {
+  font-size: 0.92rem;
+  color: var(--fog);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════
+   ABOUT
+═══════════════════════════════════ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* sidebar card */
+.about-sidebar {
+  position: sticky;
+  top: 80px;
+}
+
+.sidebar-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.sp-header {
+  padding: 1.8rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-raised);
+}
+
+.sp-monogram {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: var(--ember);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.sp-name {
+  font-size: 0.8rem;
+  color: var(--fog);
+  margin-top: 0.3rem;
+  font-style: italic;
+}
+
+.sp-body { padding: 1.5rem 1.8rem; }
+
+.sp-row { margin-bottom: 1.2rem; }
+
+.sp-key {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.sp-val { font-size: 0.88rem; color: var(--fog); }
+
+.sp-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 1.5rem 0;
+}
+
+.sp-skill { margin-bottom: 1rem; }
+
+.sp-skill-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  color: var(--dim);
+  margin-bottom: 0.4rem;
+}
+
+.sp-track {
+  height: 2px;
+  background: var(--border);
+  position: relative;
+}
+
+.sp-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--slate), var(--ember));
+  transition: width 1.5s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+}
+
+.sp-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translate(50%, -50%) rotate(45deg);
+  width: 5px;
+  height: 5px;
+  background: var(--ember);
+  opacity: 0;
+  transition: opacity 0.3s 1.4s;
+}
+
+.sp-fill.loaded::after { opacity: 1; }
+
+/* main text */
+.about-main {}
+
+.about-section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--slate);
+  display: block;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-prose {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--fog);
+  margin-bottom: 2.5rem;
+}
+
+.about-prose p { margin-bottom: 1.3rem; }
+
+.epigraph {
+  margin: 2.5rem 0;
+  padding: 1.5rem 2rem;
+  border-left: 3px solid var(--ember);
+  background: linear-gradient(135deg, rgba(192,68,26,0.04) 0%, transparent 70%);
+  position: relative;
+}
+
+.epigraph::before {
+  content: '\201C';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  color: var(--ember-dim);
+  position: absolute;
+  top: -0.5rem;
+  left: 1rem;
+  line-height: 1;
+}
+
+.epigraph p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--bright);
+  line-height: 1.7;
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.epigraph cite {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-top: 1rem;
+  padding-left: 1rem;
+  font-style: normal;
+}
+
+/* ═══════════════════════════════════
+   TIMELINE
+═══════════════════════════════════ */
+.timeline-container {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 0;
+}
+
+.tl-spine {
+  padding-right: 2.5rem;
+  padding-top: 0.4rem;
+  position: relative;
+}
+
+.tl-spine::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 8px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--ember) 0%, var(--border) 70%, transparent 100%);
+}
+
+.tl-entries { padding-left: 2.5rem; }
+
+.tl-entry {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  margin-bottom: 0;
+  position: relative;
+  cursor: pointer;
+}
+
+/* revert to single col inside entries col */
+.tl-entry { display: block; margin-bottom: 2.5rem; }
+
+.tl-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.tl-date-col {
+  padding-right: 2.5rem;
+  padding-top: 0.4rem;
+  text-align: right;
+  position: relative;
+}
+
+.tl-date-col::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: 10px;
+  width: 9px;
+  height: 9px;
+  background: var(--bg);
+  border: 1px solid var(--ember);
+  transform: rotate(45deg);
+  transition: background 0.3s;
+}
+
+.tl-row:hover .tl-date-col::after { background: var(--ember); }
+
+.tl-spine-line {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: -2.5rem;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--ember) 0%, var(--border) 100%);
+}
+
+.tl-entry:last-child .tl-spine-line { display: none; }
+
+.tl-week-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ember);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.tl-date-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.tl-content-col { padding-left: 2.5rem; }
+
+.tl-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 1.5rem 1.8rem;
+  transition: border-color 0.3s, transform 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.tl-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(192,68,26,0.03) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tl-row:hover .tl-card {
+  border-color: var(--ember-dim);
+  transform: translateX(4px);
+}
+
+.tl-row:hover .tl-card::before { opacity: 1; }
+
+.tl-topic {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--bright);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.tl-summary {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--fog);
+  margin-bottom: 1rem;
+}
+
+.tl-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
+
+.tl-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 1px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.tl-row:hover .tl-tag { border-color: var(--ember-dim); color: var(--dim); }
+
+.tl-read {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ember);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: gap 0.2s;
+}
+
+.tl-row:hover .tl-read { gap: 0.7rem; }
+
+/* ═══════════════════════════════════
+   REFLECTIONS GRID
+═══════════════════════════════════ */
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 3rem;
+}
+
+.ref-header-row th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 0.8rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+}
+
+.ref-row {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ref-row:hover { background: var(--bg-hover); }
+
+.ref-row td {
+  padding: 1.2rem 1.2rem;
+  vertical-align: top;
+}
+
+.ref-row-week {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ember);
+  white-space: nowrap;
+}
+
+.ref-row-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ref-row-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--bright);
+  font-weight: 500;
+}
+
+.ref-row-excerpt {
+  font-size: 0.83rem;
+  color: var(--fog);
+  line-height: 1.6;
+  max-width: 400px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 0.25rem;
+}
+
+.ref-row-open {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ember);
+  white-space: nowrap;
+}
+
+/* card grid (alternative view) */
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.ref-card {
+  background: var(--bg-card);
+  padding: 2rem;
+  cursor: pointer;
+  transition: background 0.25s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 210px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ref-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ember), var(--slate));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+
+.ref-card:hover { background: var(--bg-hover); }
+.ref-card:hover::after { transform: scaleX(1); }
+
+.ref-card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--border-light);
+  line-height: 1;
+  position: absolute;
+  right: 1.2rem;
+  top: 0.8rem;
+  pointer-events: none;
+  transition: color 0.3s;
+}
+
+.ref-card:hover .ref-card-num { color: rgba(192,68,26,0.12); }
+
+.ref-card-week {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.ref-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--bright);
+  line-height: 1.25;
+  position: relative;
+  z-index: 1;
+}
+
+.ref-card-excerpt {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--fog);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.ref-card-cta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ember);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  transition: gap 0.2s;
+}
+
+.ref-card:hover .ref-card-cta { gap: 0.7rem; }
+
+/* ═══════════════════════════════════
+   CONSOLIDATED
+═══════════════════════════════════ */
+.consolidated-essay {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.essay-toc {
+  position: sticky;
+  top: 80px;
+}
+
+.toc-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  font-size: 0.82rem;
+  color: var(--dim);
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.toc-item:hover { color: var(--text); }
+.toc-item.active-toc { color: var(--ember); }
+
+.toc-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.5rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.essay-body {}
+
+.essay-meta {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 1.5rem 2rem;
+  margin-bottom: 3rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.em-item {}
+
+.em-key {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.em-val { font-size: 0.85rem; color: var(--fog); font-style: italic; }
+
+.essay-section {
+  margin-bottom: 3.5rem;
+  scroll-margin-top: 100px;
+}
+
+.essay-section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--bright);
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+
+.essay-section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: var(--ember);
+}
+
+.essay-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.essay-text {
+  font-size: 1rem;
+  line-height: 1.95;
+  color: var(--fog);
+}
+
+.essay-text p { margin-bottom: 1.2rem; }
+
+.essay-text strong { color: var(--text); font-weight: 700; }
+
+.essay-text em { color: var(--gold); font-style: italic; }
+
+.essay-pull {
+  margin: 2rem 0;
+  padding: 1.2rem 1.8rem;
+  border-left: 2px solid var(--ember);
+  background: rgba(192,68,26,0.04);
+}
+
+.essay-pull p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--bright);
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════
+   INSIGHTS
+═══════════════════════════════════ */
+.insights-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+
+.insight-card {
+  background: var(--bg-card);
+  padding: 2.2rem;
+  transition: background 0.25s;
+  position: relative;
+}
+
+.insight-card:hover { background: var(--bg-hover); }
+
+.ic-index {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--border-light);
+  margin-bottom: 0.5rem;
+}
+
+.ic-bar {
+  width: 30px;
+  height: 1px;
+  margin-bottom: 1rem;
+}
+
+.insight-card:nth-child(odd) .ic-bar  { background: var(--ember); }
+.insight-card:nth-child(even) .ic-bar { background: var(--slate); }
+
+.ic-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--bright);
+  margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+
+.ic-body {
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--fog);
+}
+
+.growth-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.gt-head th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+  background: var(--bg-raised);
+}
+
+.gt-row { border-bottom: 1px solid var(--border); }
+.gt-row:last-child { border-bottom: none; }
+
+.gt-row td {
+  padding: 1rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--fog);
+  vertical-align: middle;
+}
+
+.gt-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid;
+  display: inline-block;
+}
+
+.gt-status.done { border-color: var(--ember); color: var(--ember); }
+.gt-status.prog { border-color: var(--slate); color: var(--slate); }
+.gt-status.dev  { border-color: var(--muted); color: var(--muted); }
+
+/* ═══════════════════════════════════
+   REFERENCES
+═══════════════════════════════════ */
+.ref-list { display: flex; flex-direction: column; gap: 0; }
+
+.ref-entry {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.ref-entry:last-child { border-bottom: none; }
+
+.ref-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--ember);
+  letter-spacing: 0.05em;
+  padding-top: 0.15rem;
+  text-align: right;
+}
+
+.ref-detail {}
+
+.ref-authors {
+  font-size: 0.88rem;
+  color: var(--text);
+  font-weight: 400;
+  margin-bottom: 0.1rem;
+}
+
+.ref-title-text {
+  font-size: 0.88rem;
+  color: var(--fog);
+  font-style: italic;
+  margin-bottom: 0.1rem;
+  line-height: 1.5;
+}
+
+.ref-pub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.ref-note {
+  font-size: 0.8rem;
+  color: var(--dim);
+  line-height: 1.6;
+  padding: 0.5rem 0.8rem;
+  border-left: 2px solid var(--border-light);
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════
+   MODAL
+═══════════════════════════════════ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+  backdrop-filter: blur(10px);
+}
+
+.overlay.open { opacity: 1; pointer-events: all; }
+
+.modal-box {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-light);
+  max-width: 740px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  transform: translateY(20px) scale(0.98);
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+
+.overlay.open .modal-box { transform: translateY(0) scale(1); }
+
+.modal-header {
+  position: sticky;
+  top: 0;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.modal-week-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
+.modal-close-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 30px; height: 30px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.modal-close-btn:hover {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: var(--bright);
+}
+
+.modal-content { padding: 2.5rem; }
+
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--bright);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+
+.modal-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.8rem;
+}
+
+.modal-body {
+  font-size: 0.97rem;
+  line-height: 1.95;
+  color: var(--fog);
+}
+
+.modal-body p { margin-bottom: 1.1rem; }
+.modal-body strong { color: var(--text); font-weight: 700; }
+
+/* ═══════════════════════════════════
+   ANIMATIONS + UTILS
+═══════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════ */
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-sidebar { position: static; }
+  .consolidated-essay { grid-template-columns: 1fr; }
+  .essay-toc { position: static; display: none; }
+  .insights-layout { grid-template-columns: 1fr; }
+  .essay-meta { grid-template-columns: 1fr; }
+  .masthead-footer { grid-template-columns: repeat(2, 1fr); }
+  .pn-brand { display: none; }
+  .section-wrap { padding: 3rem 1.5rem; }
+  .sec-heading { grid-template-columns: 1fr; gap: 0.5rem; }
+  .sec-index { font-size: 2.5rem; }
+  .tl-row { grid-template-columns: 1fr; }
+  .tl-date-col { text-align: left; padding: 0 0 0.5rem 0; }
+  .tl-date-col::after { display: none; }
+  .tl-content-col { padding-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     MASTHEAD
+══════════════════════════════════ -->
+<header class="masthead">
+  <div class="masthead-bg"></div>
+  <div class="masthead-scan"></div>
+
+  <div class="masthead-inner">
+    <div class="mh-journal">
+      <span></span>
+      Assessment in Learning 2 &nbsp;·&nbsp; Academic Portfolio &nbsp;·&nbsp; A.Y. 2025–2026
+      <span></span>
+    </div>
+
+    <div class="mh-rule-top"></div>
+
+    <h1 class="mh-name">
+      Nadjlieth
+      <span class="middle-name">Ezekiel J.</span>
+      Caba
+    </h1>
+
+    <div class="mh-divider">
+      <div class="mh-divider-line"></div>
+      <div class="mh-divider-diamond"></div>
+      <div class="mh-divider-line"></div>
+    </div>
+
+    <div class="mh-meta">
+      BSE-SCIENCE 2A2024 &nbsp;·&nbsp; Prof. Flordeliza B. Ferrer<br>
+      Assessment in Learning 2
+    </div>
+
+    <div class="mh-abstract">
+      A structured academic portfolio documenting seven weeks of reflective inquiry into assessment theory, pedagogical design, and the practical development of a future science educator.
+    </div>
+  </div>
+
+  <div class="masthead-footer">
+    <div class="mf-stat">
+      <span class="mf-num">7</span>
+      <span class="mf-label">Weeks Documented</span>
+    </div>
+    <div class="mf-stat">
+      <span class="mf-num">5</span>
+      <span class="mf-label">Core Frameworks Studied</span>
+    </div>
+    <div class="mf-stat">
+      <span class="mf-num">3</span>
+      <span class="mf-label">Assessment Types Explored</span>
+    </div>
+    <div class="mf-stat">
+      <span class="mf-num">1</span>
+      <span class="mf-label">Semester of Growth</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════
+     PRIMARY NAV
+══════════════════════════════════ -->
+<nav class="primary-nav">
+  <div class="pn-brand">
+    <div class="pn-brand-mark"><span>N</span></div>
+    <div class="pn-brand-text">Caba<br>Portfolio</div>
+  </div>
+  <div class="pn-tabs">
+    <button class="pn-tab active" onclick="showSection('about',this)">
+      <span class="pn-tab-num">01</span> About
+    </button>
+    <button class="pn-tab" onclick="showSection('timeline',this)">
+      <span class="pn-tab-num">02</span> Timeline
+    </button>
+    <button class="pn-tab" onclick="showSection('reflections',this)">
+      <span class="pn-tab-num">03</span> Reflections
+    </button>
+    <button class="pn-tab" onclick="showSection('consolidated',this)">
+      <span class="pn-tab-num">04</span> Consolidated
+    </button>
+    <button class="pn-tab" onclick="showSection('insights',this)">
+      <span class="pn-tab-num">05</span> Key Insights
+    </button>
+    <button class="pn-tab" onclick="showSection('references',this)">
+      <span class="pn-tab-num">06</span> References
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════
+     ABOUT
+══════════════════════════════════ -->
+<div class="section active" id="sec-about">
+  <div class="section-wrap">
+    <div class="sec-heading reveal">
+      <div class="sec-index">01</div>
+      <div class="sec-head-right">
+        <span class="sec-label">Section One</span>
+        <h2 class="sec-title">About the Student</h2>
+        <p class="sec-subtitle">Researcher profile, academic standing, and reflective competency overview</p>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-sidebar">
+        <div class="sidebar-panel reveal">
+          <div class="sp-header">
+            <div class="sp-monogram">NJC</div>
+            <div class="sp-name">Nadjlieth Ezekiel J. Caba</div>
+          </div>
+          <div class="sp-body">
+            <div class="sp-row">
+              <span class="sp-key">Program</span>
+              <span class="sp-val">BSE-SCIENCE 2A2024</span>
+            </div>
+            <div class="sp-row">
+              <span class="sp-key">Subject</span>
+              <span class="sp-val">Assessment in Learning 2</span>
+            </div>
+            <div class="sp-row">
+              <span class="sp-key">Professor</span>
+              <span class="sp-val">Prof. Flordeliza B. Ferrer</span>
+            </div>
+            <div class="sp-row">
+              <span class="sp-key">Academic Year</span>
+              <span class="sp-val">2025–2026</span>
+            </div>
+            <div class="sp-row">
+              <span class="sp-key">Year Level</span>
+              <span class="sp-val">Second Year</span>
+            </div>
+
+            <div class="sp-divider"></div>
+
+            <span class="sp-key">Competency Profile</span>
+
+            <div class="sp-skill">
+              <div class="sp-skill-head"><span>Critical Reflection</span><span>90%</span></div>
+              <div class="sp-track"><div class="sp-fill" data-w="90"></div></div>
+            </div>
+            <div class="sp-skill">
+              <div class="sp-skill-head"><span>Conceptual Synthesis</span><span>85%</span></div>
+              <div class="sp-track"><div class="sp-fill" data-w="85"></div></div>
+            </div>
+            <div class="sp-skill">
+              <div class="sp-skill-head"><span>Creative Thinking</span><span>88%</span></div>
+              <div class="sp-track"><div class="sp-fill" data-w="88"></div></div>
+            </div>
+            <div class="sp-skill">
+              <div class="sp-skill-head"><span>Oral Communication</span><span>62%</span></div>
+              <div class="sp-track"><div class="sp-fill" data-w="62"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-main">
+        <span class="about-section-label reveal">§ 1.1 , Student Profile</span>
+        <div class="about-prose reveal">
+          <p>Nadjlieth Ezekiel J. Caba is a second-year Bachelor of Secondary Education student majoring in Science at his university. This portfolio serves as a formal academic record of his engagement with <em>Assessment in Learning 2</em>, a course that constitutes the intellectual and practical foundation of effective pedagogical practice.</p>
+          <p>The portfolio spans seven weeks of documented reflection, capturing the student's evolving understanding of assessment frameworks, instructional design principles, and the broader philosophy of outcome-based education as it applies to the Filipino secondary school context.</p>
+        </div>
+
+        <div class="epigraph reveal">
+          <p>As a future teacher, I can apply this to the strategy that I was to come up with in regard to the curriculum standard. It's very important, especially for us, to be able to understand our learning outcomes and what approach we should use to make our future students learn properly and apply this to their lives and future careers.</p>
+          <cite>, Nadjlieth Ezekiel J. Caba, Week 3 Reflection</cite>
+        </div>
+
+        <span class="about-section-label reveal">§ 1.2 , Reflective Disposition</span>
+        <div class="about-prose reveal">
+          <p>Throughout the semester, Caba demonstrated a consistent capacity for critical self-examination. His reflections reveal a student who does not merely absorb academic content but actively interrogates it through the lenses of equity, pedagogical creativity, and real-world applicability. He challenges one-size-fits-all educational models, celebrates student engagement as a deliberate instructional strategy, and consistently anchors theoretical discussion to the practical realities of classroom teaching.</p>
+          <p>A recurring and notable characteristic of his writing is radical self-awareness. Caba openly acknowledges personal limitations , stuttering under pressure, occasional lapses of focus, difficulty controlling the pace of his own thinking , while simultaneously identifying and committing to concrete remediation strategies. This posture of intellectual honesty regarding one's own deficiencies is arguably among the most critical competencies a pre-service educator can develop.</p>
+          <p>His GRASPS scenario on biodiversity, his spontaneous mental framework for distinguishing OBE from OBTL from UbD, and his pointed critiques of classroom management in peer presentations all reflect a learner who is actively constructing , not merely receiving , professional knowledge.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TIMELINE
+══════════════════════════════════ -->
+<div class="section" id="sec-timeline">
+  <div class="section-wrap">
+    <div class="sec-heading reveal">
+      <div class="sec-index">02</div>
+      <div class="sec-head-right">
+        <span class="sec-label">Section Two</span>
+        <h2 class="sec-title">Chronological Record</h2>
+        <p class="sec-subtitle">A week-by-week documentation of instructional sessions and their learning outcomes</p>
+      </div>
+    </div>
+
+    <div id="tl-list"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     REFLECTIONS
+══════════════════════════════════ -->
+<div class="section" id="sec-reflections">
+  <div class="section-wrap">
+    <div class="sec-heading reveal">
+      <div class="sec-index">03</div>
+      <div class="sec-head-right">
+        <span class="sec-label">Section Three</span>
+        <h2 class="sec-title">Weekly Reflections</h2>
+        <p class="sec-subtitle">Primary source entries , click any record to read the full reflection</p>
+      </div>
+    </div>
+
+    <div class="ref-grid" id="ref-grid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     CONSOLIDATED
+══════════════════════════════════ -->
+<div class="section" id="sec-consolidated">
+  <div class="section-wrap">
+    <div class="sec-heading reveal">
+      <div class="sec-index">04</div>
+      <div class="sec-head-right">
+        <span class="sec-label">Section Four</span>
+        <h2 class="sec-title">Consolidated Reflection</h2>
+        <p class="sec-subtitle">An integrative essay synthesizing learning across all documented weeks</p>
+      </div>
+    </div>
+
+    <div class="consolidated-essay">
+      <!-- Table of Contents -->
+      <aside class="essay-toc reveal">
+        <span class="toc-label">Contents</span>
+        <a class="toc-item" href="#es1"><span class="toc-num">§ 1</span> Introduction</a>
+        <a class="toc-item" href="#es2"><span class="toc-num">§ 2</span> Frameworks & Theory</a>
+        <a class="toc-item" href="#es3"><span class="toc-num">§ 3</span> Assessment Design</a>
+        <a class="toc-item" href="#es4"><span class="toc-num">§ 4</span> Engagement & Pedagogy</a>
+        <a class="toc-item" href="#es5"><span class="toc-num">§ 5</span> Challenges & Growth</a>
+        <a class="toc-item" href="#es6"><span class="toc-num">§ 6</span> Conclusion</a>
+      </aside>
+
+      <!-- Essay Body -->
+      <div class="essay-body reveal">
+
+        <div class="essay-meta">
+          <div class="em-item">
+            <span class="em-key">Author</span>
+            <span class="em-val">Nadjlieth Ezekiel J. Caba</span>
+          </div>
+          <div class="em-item">
+            <span class="em-key">Period Covered</span>
+            <span class="em-val">January 23 – March 16, 2026</span>
+          </div>
+          <div class="em-item">
+            <span class="em-key">Weeks Referenced</span>
+            <span class="em-val">1, 2, 3, 5, 6, 7, 8</span>
+          </div>
+        </div>
+
+        <div class="essay-section" id="es1">
+          <div class="essay-section-title">
+            <span class="essay-section-num">§ 1</span> Introduction
+          </div>
+          <div class="essay-rule"></div>
+          <div class="essay-text">
+            <p>This consolidated reflection serves as an integrative account of seven weeks of active engagement with <strong>Assessment in Learning 2</strong> under the guidance of Prof. Flordeliza B. Ferrer. Across the documented period , spanning January to March 2026 , this learner encountered, examined, and applied a broad spectrum of assessment theories, frameworks, and pedagogical strategies that are foundational to the practice of secondary science education in the Philippine context.</p>
+            <p>The weeks documented were not merely a sequence of lectures and activities; they constituted a progressively deepening inquiry into a central question: <em>What does it truly mean to assess learning, and how does that assessment shape the educator we become?</em> This essay attempts to answer that question by weaving together the most significant threads of learning across all seven reflective entries.</p>
+          </div>
+        </div>
+
+        <div class="essay-section" id="es2">
+          <div class="essay-section-title">
+            <span class="essay-section-num">§ 2</span> Frameworks &amp; Theoretical Foundations
+          </div>
+          <div class="essay-rule"></div>
+          <div class="essay-text">
+            <p>The semester's most conceptually dense period arrived in <strong>Week 3</strong>, when the class engaged with Outcome-Based Education (OBE), Outcome-Based Teaching and Learning (OBTL), and Understanding by Design (UbD) as presented by Ms. Matiagal. These three frameworks, while closely related, operate at distinct levels of educational architecture , a distinction that proved elusive until a personal mental model clarified it: <em>OBE is system- or program-level; OBTL is lesson- or classroom-level; UbD is the backward-design methodology by which lesson planning is executed.</em></p>
+            <p>This tripartite understanding was later reinforced in <strong>Week 6</strong>, when the reporting group explored the sources and characteristics of learning outcomes under OBE. The introduction of Bloom's Taxonomy and SOLO Taxonomy gave shape to the hierarchy of cognitive complexity that learning objectives must reflect. The SMART criteria added operational precision: a learning outcome is only useful when it is specific, measurable, attainable, relevant, and time-bound. The alignment of these outcomes to the Philippine Professional Standards for Teachers (PPST) further grounded the discussion in the professional obligations that await pre-service educators upon licensure.</p>
+            <div class="essay-pull">
+              <p>The PPST domains required clarification , not because the content was inaccessible, but because the sheer volume of concepts demanded more concrete, scaffolded examples to anchor them in practice. This observation itself reflects a developing pedagogical instinct: that understanding flourishes through illustration, not merely through definition.</p>
+            </div>
+            <p>Together, Weeks 3 and 6 established the theoretical scaffold upon which all subsequent learning about assessment design, rubric construction, and authentic task development would be hung.</p>
+          </div>
+        </div>
+
+        <div class="essay-section" id="es3">
+          <div class="essay-section-title">
+            <span class="essay-section-num">§ 3</span> The Architecture of Assessment Design
+          </div>
+          <div class="essay-rule"></div>
+          <div class="essay-text">
+            <p>If Weeks 3 and 6 provided the theoretical skeleton, then <strong>Weeks 5, 7, and 8</strong> supplied the muscle and sinew of practical assessment design. The pivotal distinction between <strong>authentic assessment</strong> and <strong>traditional assessment</strong> was introduced through three creative student presentations in Week 5. Ms. Malana's parkour spelling activity, Ms. Hasnaira's original recipe drawing exercise, and Ms. Morales' group discussion task each demonstrated, through lived experience, that assessment need not be confined to paper-and-pencil tasks. The parkour activity was particularly illuminating , the class found itself in the midst of a learning discussion without realizing the activity had begun, a pedagogical sleight of hand that embodied authentic assessment's core principle: that meaningful learning happens when tasks simulate real contexts.</p>
+            <p>Week 7 extended this understanding into the domain of performance-based assessment through the <strong>GRASPS framework</strong> (Goal, Role, Audience, Situation, Product, Standards). The framework demanded that assessment tasks be anchored in genuine professional and civic contexts. The GRASPS scenario developed during this session , casting the student as a rare species specialist tasked with communicating the ecological importance of biodiversity to a community audience , demonstrated how science content knowledge, communication skills, environmental ethics, and critical analysis could be assessed simultaneously through a single, coherent performance task. The weighted criteria (Content Knowledge: 30%; Application: 20%; Analysis: 20%; Communication: 15%; Environmental Awareness: 15%) reflected the principle that authentic assessment must specify quality standards with the same rigor it applies to content.</p>
+            <p>Week 8 introduced <strong>scoring rubrics</strong> as the structural tools that give authentic assessment its evaluative precision. The distinction between holistic rubrics , which assess the work as a unified whole , and analytic rubrics , which score individual criteria separately , maps directly onto the nature of the task being assessed. Holistic rubrics serve well when the overall impression matters most, as in speeches or creative works. Analytic rubrics are better suited to complex multi-component tasks where diagnostic feedback is as valuable as a final grade.</p>
+            <p>The single insight from Week 8 that most fundamentally altered this learner's conception of assessment is this: <strong>rubrics must be distributed before the activity begins, not after</strong>. This principle transforms a rubric from an evaluative instrument into a pedagogical one , a map students can use to navigate toward quality before the journey ends.</p>
+          </div>
+        </div>
+
+        <div class="essay-section" id="es4">
+          <div class="essay-section-title">
+            <span class="essay-section-num">§ 4</span> Engagement as a Pedagogical Principle
+          </div>
+          <div class="essay-rule"></div>
+          <div class="essay-text">
+            <p>A secondary but equally significant theme across the semester was the consistent evidence that <strong>student engagement is not a luxury but a prerequisite for learning</strong>. This theme surfaced most vividly in <strong>Week 2</strong>, when a consequence for inattentiveness , a group dance to "Girl in the Mirror" , produced an unintended but powerful result: the class was energized, the social atmosphere lightened, and attention sharpened. The mystery box quiz that followed sustained this energy through the mechanism of unpredictability and reward, producing active participation from students who might otherwise have remained passive.</p>
+            <p>Prince Ea's video critique of the modern education system, also encountered in Week 2, provided theoretical support for what had just been experienced in practice. The video's argument , that a one-size-fits-all system fails diverse learners the way a standardized tree-climbing test fails a fish , resonated deeply. The animal metaphor was not merely rhetorical; it is epistemologically sound. Assessment that ignores the different cognitive architectures, experiential backgrounds, and skill sets of individual learners is not neutral , it is structurally inequitable.</p>
+            <div class="essay-pull">
+              <p>If given the authority to redesign the system, elementary students would receive broad foundational knowledge; junior high students would be evaluated on their individual skill sets to accelerate those strengths; and by college, students would have already mastered the competencies that determine the direction of their lives.</p>
+            </div>
+            <p>Week 8's opening game of "Who's the Killer" , in which this student participated as the murderer on two occasions , served a similar function to the Week 2 dance. By the time the formal lesson on rubrics began, every student in the room was alert, socially activated, and cognitively primed. The lesson on rubric design that followed was among the most practically memorable of the semester, in no small part because the affective conditions for learning had been deliberately established beforehand.</p>
+          </div>
+        </div>
+
+        <div class="essay-section" id="es5">
+          <div class="essay-section-title">
+            <span class="essay-section-num">§ 5</span> Personal Challenges &amp; Areas of Growth
+          </div>
+          <div class="essay-rule"></div>
+          <div class="essay-text">
+            <p>An honest accounting of this semester's learning must include its challenges. <strong>Week 1</strong> surfaced the most persistent personal obstacle: the difficulty of speaking clearly and composedly under social pressure. When called upon to introduce oneself to a new professor, the mind , overwhelmed with too many things to say , stuttered, paused, and faltered. The root cause is well understood: insufficient pre-organization of thought before the moment of delivery. The remedy is equally clear: prepare more deliberately, rehearse the structure of what needs to be communicated, and resist the impulse to improvise when composure is already at risk.</p>
+            <p>The Week 5 observation that Ms. Morales' reporting group struggled to maintain classroom order , that conversations competed with the presenter's voice, and that facilitators circulated without intervening , reflects a growing sensitivity to classroom management as a professional competency that is not automatically acquired through content knowledge. Managing the social dynamics of a classroom while simultaneously delivering instruction is among the most complex skills a teacher develops, and its early recognition as a gap is itself a form of professional growth.</p>
+            <p>The Week 8 quiz question about which rubric type best suits a specific assessment task , a question this student answered with uncertainty , reflects an area where conceptual knowledge has not yet fully translated into applied judgment. The discomfort provoked by that uncertainty was productive: it generated a motivation to review, revisit, and consolidate understanding that passive familiarity never would have.</p>
+          </div>
+        </div>
+
+        <div class="essay-section" id="es6">
+          <div class="essay-section-title">
+            <span class="essay-section-num">§ 6</span> Conclusion
+          </div>
+          <div class="essay-rule"></div>
+          <div class="essay-text">
+            <p>Across seven weeks, this portfolio traces the arc of a pre-service educator moving from theoretical orientation toward practical application , from learning that OBE, OBTL, and UbD exist to understanding precisely how they differ, from encountering authentic assessment as a concept to designing a GRASPS performance task from scratch, from knowing rubrics are useful to internalizing that they must precede, not follow, the work they evaluate.</p>
+            <p>The most durable learning of this semester may not be any single framework or instrument. It may be the disposition , the habit of watching how teachers teach, of asking whether the activity and the outcome are truly aligned, of noticing when the room has lost its energy and what restored it, of being honest enough to write down the question you got wrong and the reason you still don't know the answer.</p>
+            <p>That disposition , <strong>reflective, honest, equity-minded, and oriented toward the learner rather than the content</strong> , is the professional identity that Assessment in Learning 2 has been quietly constructing, one week at a time.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     INSIGHTS
+══════════════════════════════════ -->
+<div class="section" id="sec-insights">
+  <div class="section-wrap">
+    <div class="sec-heading reveal">
+      <div class="sec-index">05</div>
+      <div class="sec-head-right">
+        <span class="sec-label">Section Five</span>
+        <h2 class="sec-title">Key Insights</h2>
+        <p class="sec-subtitle">Distilled principles and competency benchmarks derived from reflective practice</p>
+      </div>
+    </div>
+
+    <div class="insights-layout">
+      <div class="insight-card reveal">
+        <div class="ic-index">I</div>
+        <div class="ic-bar"></div>
+        <div class="ic-title">Constructive Alignment is Non-Negotiable</div>
+        <p class="ic-body">OBE, OBTL, and UbD are only effective when teaching activities, assessments, and intended outcomes are coherently aligned. Misalignment at any point undermines the entire instructional system , a lesson that applies equally to program design and individual lesson planning.</p>
+      </div>
+      <div class="insight-card reveal">
+        <div class="ic-index">II</div>
+        <div class="ic-bar"></div>
+        <div class="ic-title">Rubrics Are Pedagogical, Not Just Evaluative</div>
+        <p class="ic-body">Distributing rubrics before , not after , an activity transforms them from grading tools into navigational instruments. Students who understand the criteria before beginning can orient their effort toward quality rather than guessing what the teacher values.</p>
+      </div>
+      <div class="insight-card reveal">
+        <div class="ic-index">III</div>
+        <div class="ic-bar"></div>
+        <div class="ic-title">Equity Demands Differentiated Assessment</div>
+        <p class="ic-body">A single standardized test administered to learners with vastly different abilities and contexts is not neutral , it is inequitable. Future pedagogical practice must accommodate individual strengths, learning styles, and contextual realities, particularly in the diverse Philippine classroom.</p>
+      </div>
+      <div class="insight-card reveal">
+        <div class="ic-index">IV</div>
+        <div class="ic-bar"></div>
+        <div class="ic-title">Engagement is a Prerequisite, Not a Reward</div>
+        <p class="ic-body">Icebreakers, games, and physical activities are not ornamental additions to a lesson , they are deliberate affective interventions that establish the psychological conditions under which learning becomes possible. An engaged learner is a receptive learner.</p>
+      </div>
+      <div class="insight-card reveal">
+        <div class="ic-index">V</div>
+        <div class="ic-bar"></div>
+        <div class="ic-title">Authentic Tasks Produce Genuine Understanding</div>
+        <p class="ic-body">Designing a GRASPS performance task situated in a real biodiversity crisis made abstract scientific and pedagogical concepts concrete and memorable. Assessment tasks that mirror genuine professional or civic contexts develop competencies that transfer beyond the classroom.</p>
+      </div>
+      <div class="insight-card reveal">
+        <div class="ic-index">VI</div>
+        <div class="ic-bar"></div>
+        <div class="ic-title">Self-Honest Reflection Accelerates Professional Growth</div>
+        <p class="ic-body">The willingness to document one's stuttering, uncertainty, lapses of attention, and unanswered quiz questions , and to analyze their causes , is more professionally formative than a flawless performance record. Reflective practice begins with the courage to see oneself clearly.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem;">
+      <span class="about-section-label reveal" style="margin-bottom:1.5rem; display:block;">§ 5.1 , Competency Development Summary</span>
+      <table class="growth-table reveal">
+        <thead class="gt-head">
+          <tr>
+            <th>Competency Area</th>
+            <th>Status</th>
+            <th>Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="gt-row">
+            <td>Understanding OBE / OBTL / UbD frameworks</td>
+            <td><span class="gt-status done">Achieved</span></td>
+            <td style="color:var(--muted);font-size:0.8rem;">Week 3 , personal mnemonic model developed</td>
+          </tr>
+          <tr class="gt-row">
+            <td>Differentiating holistic vs. analytic rubrics</td>
+            <td><span class="gt-status done">Achieved</span></td>
+            <td style="color:var(--muted);font-size:0.8rem;">Week 8 , constructed both types from scratch</td>
+          </tr>
+          <tr class="gt-row">
+            <td>Designing authentic GRASPS performance tasks</td>
+            <td><span class="gt-status done">Achieved</span></td>
+            <td style="color:var(--muted);font-size:0.8rem;">Week 7 , biodiversity scenario with weighted criteria</td>
+          </tr>
+          <tr class="gt-row">
+            <td>Applying Bloom's / SOLO Taxonomy to outcomes</td>
+            <td><span class="gt-status done">Achieved</span></td>
+            <td style="color:var(--muted);font-size:0.8rem;">Week 6 , outcome analysis discussion participation</td>
+          </tr>
+          <tr class="gt-row">
+            <td>Constructive critique of educational systems</td>
+            <td><span class="gt-status prog">In Progress</span></td>
+            <td style="color:var(--muted);font-size:0.8rem;">Week 2 , reaction paper on Prince Ea; frameworks developing</td>
+          </tr>
+          <tr class="gt-row">
+            <td>Oral clarity and composed public speaking</td>
+            <td><span class="gt-status prog">In Progress</span></td>
+            <td style="color:var(--muted);font-size:0.8rem;">Week 1 , challenge identified; strategy articulated</td>
+          </tr>
+          <tr class="gt-row">
+            <td>Classroom management and facilitation</td>
+            <td><span class="gt-status dev">Developing</span></td>
+            <td style="color:var(--muted);font-size:0.8rem;">Week 5 , peer observation; awareness established</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     REFERENCES
+══════════════════════════════════ -->
+<div class="section" id="sec-references">
+  <div class="section-wrap">
+    <div class="sec-heading reveal">
+      <div class="sec-index">06</div>
+      <div class="sec-head-right">
+        <span class="sec-label">Section Six</span>
+        <h2 class="sec-title">References</h2>
+        <p class="sec-subtitle">Academic sources and frameworks that inform the structure, content, and design of this portfolio</p>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 3rem;">
+
+      <!-- Category: Assessment Frameworks -->
+      <div style="background: var(--bg-card); padding: 2.2rem; grid-column: 1 / -1; border-bottom: 1px solid var(--border);">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.55rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--ember); margin-bottom:1.2rem;">Category A: Assessment Frameworks and Theory</div>
+        <div class="ref-list">
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">1</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Biggs, J., and Tang, C.</div>
+              <div class="ref-title-text">Teaching for Quality Learning at University (4th ed.).</div>
+              <div class="ref-pub">Open University Press / McGraw-Hill. (2011).</div>
+              <div class="ref-note">Primary source for constructive alignment theory underpinning OBE and OBTL frameworks discussed in Week 3.</div>
+            </div>
+          </div>
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">2</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Spady, W. G.</div>
+              <div class="ref-title-text">Outcome-Based Education: Critical Issues and Answers.</div>
+              <div class="ref-pub">American Association of School Administrators. (1994).</div>
+              <div class="ref-note">Foundational text defining OBE as an educational philosophy centered on demonstrated learner outcomes rather than instructional inputs.</div>
+            </div>
+          </div>
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">3</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Wiggins, G., and McTighe, J.</div>
+              <div class="ref-title-text">Understanding by Design (2nd ed.).</div>
+              <div class="ref-pub">Association for Supervision and Curriculum Development (ASCD). (2005).</div>
+              <div class="ref-note">Source for the UbD backward design framework covered in Week 3; defines the "start with the end in mind" approach to lesson planning.</div>
+            </div>
+          </div>
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">4</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Bloom, B. S., Engelhart, M. D., Furst, E. J., Hill, W. H., and Krathwohl, D. R.</div>
+              <div class="ref-title-text">Taxonomy of Educational Objectives: The Classification of Educational Goals, Handbook I: Cognitive Domain.</div>
+              <div class="ref-pub">David McKay Company. (1956).</div>
+              <div class="ref-note">Origin of Bloom's Taxonomy; directly referenced in Week 6 when discussing hierarchical learning outcome construction.</div>
+            </div>
+          </div>
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">5</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Biggs, J. B.</div>
+              <div class="ref-title-text">What the Student Does: Teaching for Enhanced Learning.</div>
+              <div class="ref-pub">Higher Education Research and Development, 18(1), 57-75. (1999).</div>
+              <div class="ref-note">Introduces the SOLO (Structure of Observed Learning Outcomes) Taxonomy referenced alongside Bloom's in Week 6 discussions.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Category: Authentic Assessment -->
+      <div style="background: var(--bg-card); padding: 2.2rem; border-right: 1px solid var(--border);">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.55rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--ember); margin-bottom:1.2rem;">Category B: Authentic Assessment and Performance Tasks</div>
+        <div class="ref-list">
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">6</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Wiggins, G.</div>
+              <div class="ref-title-text">Educative Assessment: Designing Assessments to Inform and Improve Student Performance.</div>
+              <div class="ref-pub">Jossey-Bass. (1998).</div>
+              <div class="ref-note">Establishes the theoretical basis for authentic assessment and performance tasks; directly informs the GRASPS framework applied in Week 7.</div>
+            </div>
+          </div>
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">7</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Mueller, J.</div>
+              <div class="ref-title-text">Authentic Assessment Toolbox.</div>
+              <div class="ref-pub">North Central College. Retrieved from http://jfmueller.faculty.noctrl.edu/toolbox/ (2014).</div>
+              <div class="ref-note">Widely cited online resource defining authentic assessment as tasks requiring students to demonstrate knowledge through real-world application rather than recall.</div>
+            </div>
+          </div>
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">8</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Torrance, H.</div>
+              <div class="ref-title-text">Authentic Assessment: Definitions, Developmental History, and Issues. In: Halsall, R. (ed.), Teacher Research and School Improvement.</div>
+              <div class="ref-pub">Open University Press. (1998).</div>
+              <div class="ref-note">Provides historical and conceptual grounding for the authentic versus traditional assessment distinction explored across Weeks 5 and 7.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Category: Rubrics -->
+      <div style="background: var(--bg-card); padding: 2.2rem;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.55rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--ember); margin-bottom:1.2rem;">Category C: Rubrics and Scoring Instruments</div>
+        <div class="ref-list">
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">9</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Brookhart, S. M.</div>
+              <div class="ref-title-text">How to Create and Use Rubrics for Formative Assessment and Grading.</div>
+              <div class="ref-pub">Association for Supervision and Curriculum Development (ASCD). (2013).</div>
+              <div class="ref-note">Standard reference for holistic and analytic rubric design; supports the Week 8 discussion on constructing rubrics that precede rather than follow student work.</div>
+            </div>
+          </div>
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">10</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Stevens, D. D., and Levi, A. J.</div>
+              <div class="ref-title-text">Introduction to Rubrics: An Assessment Tool to Save Grading Time, Convey Effective Feedback, and Promote Student Learning (2nd ed.).</div>
+              <div class="ref-pub">Stylus Publishing. (2013).</div>
+              <div class="ref-note">Distinguishes analytic from holistic rubrics and argues for rubric transparency as a pedagogical tool, directly mirroring the insight developed in Week 8.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Category: Philippine Standards -->
+      <div style="background: var(--bg-card); padding: 2.2rem; border-right: 1px solid var(--border); border-top: 1px solid var(--border);">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.55rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--ember); margin-bottom:1.2rem;">Category D: Philippine Professional and Educational Standards</div>
+        <div class="ref-list">
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">11</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Department of Education (DepEd), Republic of the Philippines.</div>
+              <div class="ref-title-text">Philippine Professional Standards for Teachers (PPST). DepEd Order No. 42, s. 2017.</div>
+              <div class="ref-pub">Department of Education. (2017).</div>
+              <div class="ref-note">National framework for teacher competency referenced in Week 6 when aligning learning outcomes to professional standards required for licensure.</div>
+            </div>
+          </div>
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">12</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Commission on Higher Education (CHED), Republic of the Philippines.</div>
+              <div class="ref-title-text">Policies, Standards, and Guidelines for Bachelor of Secondary Education (BSEd). CMO No. 75, s. 2017.</div>
+              <div class="ref-pub">Commission on Higher Education. (2017).</div>
+              <div class="ref-note">Governs the curriculum and program outcomes of the BSE-SCIENCE program within which this portfolio is submitted.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Category: Reflective Practice -->
+      <div style="background: var(--bg-card); padding: 2.2rem; border-top: 1px solid var(--border);">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:0.55rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--ember); margin-bottom:1.2rem;">Category E: Reflective Practice and Portfolio Design</div>
+        <div class="ref-list">
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">13</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Dewey, J.</div>
+              <div class="ref-title-text">How We Think: A Restatement of the Relation of Reflective Thinking to the Educative Process.</div>
+              <div class="ref-pub">D. C. Heath and Company. (1933).</div>
+              <div class="ref-note">Foundational text on reflective thinking in education; provides the philosophical basis for weekly journal-style reflection as a learning methodology.</div>
+            </div>
+          </div>
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">14</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Schon, D. A.</div>
+              <div class="ref-title-text">The Reflective Practitioner: How Professionals Think in Action.</div>
+              <div class="ref-pub">Basic Books. (1983).</div>
+              <div class="ref-note">Introduces "reflection-in-action" and "reflection-on-action"; underpins the self-critical posture maintained throughout all portfolio entries.</div>
+            </div>
+          </div>
+
+          <div class="ref-entry reveal">
+            <div class="ref-num">15</div>
+            <div class="ref-detail">
+              <div class="ref-authors">Barrett, H. C.</div>
+              <div class="ref-title-text">Researching and Evaluating Digital Storytelling as a Deep Learning Tool. In C. Crawford et al. (Eds.), Proceedings of Society for Information Technology and Teacher Education International Conference.</div>
+              <div class="ref-pub">AACE. (2006).</div>
+              <div class="ref-note">Supports the use of digital portfolio formats as instruments of deep learning rather than mere documentation; informs the design rationale of this web-based portfolio.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- APA Note -->
+    <div class="reveal" style="background: var(--bg-card); border: 1px solid var(--border); padding: 1.5rem 2rem; margin-top: 0;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:0.52rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:0.5rem;">Citation Format</div>
+      <p style="font-size:0.88rem; color:var(--fog); line-height:1.7;">All references are formatted following the <strong style="color:var(--text);">American Psychological Association (APA) 7th Edition</strong> citation style. This portfolio is a primary source document submitted for academic purposes under <em>Assessment in Learning 2</em>, Bachelor of Secondary Education (BSE-SCIENCE), Academic Year 2025-2026.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     MODAL
+══════════════════════════════════ -->
+<div class="overlay" id="overlay" onclick="closeOuter(event)">
+  <div class="modal-box" id="modal-box">
+    <div class="modal-header">
+      <span class="modal-week-tag" id="mw"></span>
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-content">
+      <div class="modal-title" id="mt"></div>
+      <div class="modal-date"  id="md"></div>
+      <div class="modal-body"  id="mb"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── DATA ── */
+const weeks = [
+  {
+    week:"Week 01", title:"Introduction & First Impressions",
+    date:"January 23, 2026",
+    summary:"Meeting Prof. Flordeliza Ferrer, classmate introductions, and confronting the challenge of speaking one's mind clearly under social pressure.",
+    tags:["Self-Awareness","Communication","Community"],
+    excerpt:"Today's lecture focused on introducing the subject and its topic as well as introducing ourselves to our subject professor, adviser, and program chair, Prof. Flordeliza Ferrer…",
+    body:`<p>Today's lecture focused on introducing the subject and its topic as well as introducing ourselves to our subject professor, adviser, and program chair, Prof. Flordeliza Ferrer. The discussion mainly covered assigning each of my classmates and I for the topics we would be covering for our reports/presentation as well as assigning the classroom rules for us to obey.</p>
+<p>From this lecture, I learned that many of my classmates have a lot of interesting hobbies of their own, which actually amuses me and are very interesting. One important concept that stood out to me was why Prof. Flordeliza Ferrer made us introduce ourselves one by one. It was not only for her to know us by name and by appearance but also for her to also observe how each of us responds to the guide questions given to us.</p>
+<p>I realized that I have spent a year and a half with my classmates and friends, but I don't fully know them. I find it very cool that the people I'm surrounded with have other things going on for themselves outside of school and don't only live for the academics.</p>
+<p>This lecture is relevant, as we would also need to develop the skill to understand students just by hearing, seeing, and/or talking to them. I can apply what I learned today when it's my time to also teach students of my own.</p>
+<p>One part I found challenging was when it was my turn to speak; my mind started running on too many things that I wanted to say, and I started stuttering and stopping each moment just to collect myself. One of my oldest challenges is not being able to speak my mind clearly, as too much information was circling my mind. This could be improved by preparing the things that I want to say or discuss as much as I can until it's my turn to speak to avoid stuttering and stopping mid-sentence and wasting time.</p>
+<p>Overall, this lecture helped me understand myself, my classmates, my friends, my professor, and our subject matter.</p>`
+  },
+  {
+    week:"Week 02", title:"Recall Quiz, Mystery Boxes & Prince Ea's Education Critique",
+    date:"January 30, 2026",
+    summary:"A dance warm-up, mystery box quiz prizes, and a critical reaction paper challenging the one-size-fits-all education system as framed by Prince Ea.",
+    tags:["Education Reform","Critical Thinking","Engagement"],
+    excerpt:"Our class involved several engaging activities. It started with our attendance and a dance activity because I was caught slacking off…",
+    body:`<p>Our class involved several engaging activities. It started with our attendance and a dance activity because I was caught slacking off because I was sleepy. It was then followed by a quiz with mystery box prizes, and ending with a reaction paper based on Prince Ea's video about the education system and modern-day school.</p>
+<p>We began the class with a dance of "Girl in the Mirror" and other dances, which happened because of me. This activity helped energize my sleepy body and I noticed it kind of made my classmates annoyed which is sort of funny for me. I felt energized and the dance actually cheered me up.</p>
+<p>After the dance, we took a quiz that included mystery box prizes that either consisted of real rewards like food and advantages like a plus on the midterms exam , or punishments like cleaning the room for a week. This activity made the class more exciting for everyone to participate actively. I felt sort of insecure because I don't have a really good memory but I pushed through it anyways and got a score of 18 over 24 which is not bad for me.</p>
+<p>We were also asked if it was fair that the same test , climbing up a tree , is given to different animals such as the elephant, a fish, a seal, and more. I answered no, it is not fair, as each of those animal species have a different set of skills and capabilities that could give them an advantage or a disadvantage.</p>
+<p>We also wrote a reaction paper about Prince Ea's video discussing the education system and modern day schools. The video highlighted issues such as a one-size-fits-all education, an overemphasis on grades and memorization, lack of creativity, and schools not preparing students for real life , which made me realize that the education system has been so outdated and not fit for everyone. If I were to decide, elementary students are to be educated about common knowledge and by the time they are junior high school they are to be evaluated on the set of skills they possess for them to progress those skills so by the time they are college they already mastered the skills that could set their lives to the fullest.</p>
+<p>Through activities, I learned that if we were to be the future educators we should aim for our lectures to be both fun and meaningful. Physical activity, interactive assessment, and critical reflection can really help everyone become more engaged and aware of important educational issues.</p>
+<p>Overall, class was enjoyable and insightful. It showed me the importance of creativity, participation, and critical thinking in the learning process.</p>`
+  },
+  {
+    week:"Week 03", title:"Outcome-Based Assessment: OBE, OBTL & UbD",
+    date:"February 5, 2026",
+    summary:"Unpacking the distinctions between OBE, OBTL, and UbD, and constructing a personal mental model to differentiate their scope and application.",
+    tags:["OBE","OBTL","UbD","Curriculum Design"],
+    excerpt:"We explored the topic of 'Outcome-Based Assessment' presented by Ms. Matiagal. I came up with an easy way to differentiate them…",
+    body:`<p>Before this lesson, we were instructed to come to the 5th floor of the circular building to attend a meeting/seminar for the MATH month celebration discussing the activities to be done this month. To begin with our lesson, we explored the topic of "Outcome-Based Assessment" presented by Ms. Matiagal. The session aimed to help us understand the meaning of OBE, OBTL, and UbD as well as their constructive alignment.</p>
+<p>I learned that OBE, or Outcome-Based Education, mainly focuses on the intended learning outcomes and what learners should be able to demonstrate at the end of a program, while OBTL, or Outcome-Based Teaching and Learning, and UbD, or Understanding by Design, which is a backward design approach to lesson planning, ensure that teaching activities and assessment are aligned with those outcomes.</p>
+<p>I came up with an easy way to differentiate them: OBE is system- or program-level, while OBTL is lesson- or classroom-level, and UbD is how one may do lesson planning. This lesson is important because OBE, OBTL, and UbD, as well as their alignment to our teaching methods, are important.</p>
+<p>As a future teacher, I can apply this to the strategy that I was to come up with in regard to the curriculum standard. It's very important, especially for us, to be able to understand our learning outcomes and what approach we should use to make our future students learn properly and apply this to their lives and future careers.</p>
+<p>Overall, this lesson helped me grow not only in knowledge but also in perspective. I now have a clearer understanding of outcome-based education, outcome-based teaching and learning, understanding by design, and its alignment to our teaching approaches.</p>`
+  },
+  {
+    week:"Week 05", title:"Authentic vs. Traditional Assessment Presentations",
+    date:"February 2026",
+    summary:"Three creative student presentations (parkour spelling, original recipe drawing, and group discussion) vividly illuminating the distinction between authentic and traditional assessment.",
+    tags:["Authentic Assessment","Traditional Assessment","Peer Learning"],
+    excerpt:"The presentations were very unexpected. The first, by Ms. Malana, involved a parkour activity where the goal was to coordinate and spell out the letters of the correct answer…",
+    body:`<p>The presentations were very unexpected. The first presentation, conducted by Ms. Malana, involved a parkour activity where the goal was to coordinate and spell out the letters of the correct answer. The second presentation by Ms. Hasnaira made us draw and create our own recipe , an original recipe for a dish of our own. Lastly, the topic presented by Ms. Morales had our group tasked to give the main idea of authentic and traditional assessment, which we accomplished.</p>
+<p>I was confused when the first presentation ended , well, at least I was. I was baffled as to how it started and ended. I did not expect that within our activity, we were already in the middle of our discussion about the topic. It was fun.</p>
+<p>Next is Ms. Hasnaira's report , she speaks louder now which is a big improvement and we were able to hear her even though most of our classmates were kind of noisy. Her activity was fun too; it made us draw and create our own recipes.</p>
+<p>Lastly, Ms. Morales' presentation was alright, but I think I got a bit exhausted from the activity of the previous presentors. Her activity is kind of typical but if it works it works. It was a good presentation overall, but I personally think that it lacks a bit of classroom control as sometimes our classroom is just chaos , different conversations louder than the other, and presenters just walking around the room without trying to settle things down.</p>
+<p>Overall, they did great presenting the authentic and traditional assessment. We learned a lot about authentic assessment and traditional assessment, their differences, and more.</p>`
+  },
+  {
+    week:"Week 06", title:"Learning Outcomes: Sources & Characteristics",
+    date:"February 23, 2026",
+    summary:"Bloom's Taxonomy, SOLO Taxonomy, SMART outcomes, and PPST alignment explored through a structured group presentation, with a call for more concrete illustrative examples.",
+    tags:["Bloom's Taxonomy","SOLO Taxonomy","PPST","SMART"],
+    excerpt:"In this lesson, we discussed the meaning, sources, and characteristics of learning outcomes under Outcome-Based Education (OBE)…",
+    body:`<p>In this lesson, we discussed the meaning, sources and characteristics of learning outcomes under Outcome-Based Education (OBE). We also explored the alignment of learning outcomes with the vision and mission of the Department of Education, as well as standards such as the Philippine Professional Standards for Teachers (PPST).</p>
+<p>The lesson was a success as all the information was presented in an organized way, particularly when we talked about Bloom's Taxonomy, SOLO Taxonomy, and SMART. The students were also participating in the discussion on strong and weak learning outcomes and sharing their examples.</p>
+<p>There were parts of the lesson, specifically the domains of the PPST, that needed clarification because of the number of concepts presented. Some students needed more examples to be convinced of the aligning of outcomes to the program standards.</p>
+<p>Overall, the learning objectives were achieved, but I would like more concrete examples and interactive activities in future discussions to deepen understanding.</p>`
+  },
+  {
+    week:"Week 07", title:"GRASPS: Formulating Product and Process Authentic Assessment",
+    date:"February–March 2026",
+    summary:"Designing an original GRASPS performance task as a rare species specialist examining biodiversity, with critical observations on facilitation and classroom dynamics.",
+    tags:["GRASPS","Performance Task","Science Integration","Biodiversity"],
+    excerpt:"I like how Glaiza is making us explain each slide that we are to read. It tests us if we really understood what we read…",
+    body:`<p>Firstly, my comment: I like how Glaiza is making us explain each slide that we are to read. It tests us if we really understood what we read and if we just read it without comprehension. It is a good strategy. The only downer is that they weren't able to facilitate during the activity where we had to create a performance task using the GRASPS.</p>
+<p>I really liked their energizer as it really pumped everyone up and made them ready for the discussion proper. We identified if the four pictures were a product or process. I really enjoyed it as everyone was very competitive, especially Kenneth.</p>
+<p>Here is my GRASPS scenario:</p>
+<p><strong>GOAL:</strong> Analyze how biodiversity supports ecosystems. Evaluate effects of species loss in an ecosystem.</p>
+<p><strong>ROLE:</strong> You act as a rare species specialist who studies endangered or rare organisms in an ecosystem.</p>
+<p><strong>AUDIENCE:</strong> Students, teachers, and community members.</p>
+<p><strong>SITUATION:</strong> A rare species in a local ecosystem faces decline. The community wants to understand why this species matters and asks you to explain how this organism contributes to biodiversity and ecosystem stability.</p>
+<p><strong>PRODUCT:</strong> Create a rare species ecosystem report or presentation which explains the role of a rare species in maintaining ecosystem stability. The presentation must include: a description of the species; the ecosystem where it lives; a food web showing its interactions with other organisms; an analysis of what occurs if the species disappears; and proposed actions to help protect biodiversity.</p>
+<p><strong>STANDARDS AND CRITERIA:</strong><br>Content Knowledge and Understanding , 30%<br>Application of Scientific Concepts , 20%<br>Analysis and Critical Thinking , 20%<br>Communication of Scientific Ideas , 15%<br>Environmental Awareness and Responsibility , 15%</p>
+<p>It was a good presentation. I personally think that it lacks a bit of classroom control , sometimes our classroom is just chaos, with different conversations louder than the other, and presenters just walking around the room without trying to settle things down.</p>`
+  },
+  {
+    week:"Week 08", title:"Scoring Rubrics: Holistic vs. Analytic",
+    date:"March 16, 2026",
+    summary:"Constructing both rubric types from scratch following a 'Who's the Killer' icebreaker, with the key realization that rubrics must precede, not follow, student work.",
+    tags:["Holistic Rubric","Analytic Rubric","Checklists","Rating Scales"],
+    excerpt:"I never expected class to start with a game, but before Ms. Sanguan even got into the lesson, we played 'Who's the Killer.'…",
+    body:`<p>I never expected class to start with a game, but before Ms. Sanguan even got into the lesson, we played "Who's the Killer." I actually got to be the killer twice. The first round I pulled it off without getting caught, but the second time I slipped up and got caught. Later in the game I switched with my partner Mr. Claveria and became a sitter, and even then I still could not figure out who the real killer was. It was a fun way to kick things off and by the time the actual lesson started, everyone was already wide awake.</p>
+<p>The topic was scoring rubrics. A holistic rubric looks at the work as a whole and gives one overall score based on general quality, which works well for things like speeches or creative outputs. An analytic rubric is the opposite, scoring each part of the work separately such as content, organization, and creativity. It takes more time but gives a clearer picture of where a student stands.</p>
+<p>The part I enjoyed most was actually making our own rubrics. Ms. Sanguan showed some videos first that were genuinely interesting, then we built both types from scratch. Deciding what criteria to include and how to describe each performance level is harder than it looks. Two of our groupmates then presented what we came up with and it went over well.</p>
+<p>Something that really stuck with me is that rubrics should be given out before the activity starts. If students know what is being looked for ahead of time, they can actually aim for it. Ms. Sanguan also mentioned checklists and rating scales as other assessment tools, which was good to hear since most of us only ever think about rubrics or grades.</p>
+<p>We wrapped up with a quiz and there was one question that really got me about which rubric type fits best for a specific task. I was not confident in my answer and I still want to know if I got it right. That question alone made me want to go back and review, which I think means the lesson actually worked.</p>`
+  }
+];
+
+/* ── BUILD TIMELINE ── */
+function buildTimeline() {
+  const container = document.getElementById('tl-list');
+  container.innerHTML = weeks.map((w, i) => `
+    <div class="tl-entry reveal">
+      <div class="tl-row" onclick="openModal(${i})">
+        <div class="tl-date-col">
+          <div class="tl-spine-line"></div>
+          <span class="tl-week-lbl">${w.week}</span>
+          <span class="tl-date-lbl">${w.date}</span>
+        </div>
+        <div class="tl-content-col">
+          <div class="tl-card">
+            <div class="tl-topic">${w.title}</div>
+            <div class="tl-summary">${w.summary}</div>
+            <div class="tl-tags">${w.tags.map(t=>`<span class="tl-tag">${t}</span>`).join('')}</div>
+            <div class="tl-read">Read full reflection →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── BUILD REF GRID ── */
+function buildRefGrid() {
+  const grid = document.getElementById('ref-grid');
+  grid.innerHTML = weeks.map((w, i) => `
+    <div class="ref-card reveal" onclick="openModal(${i})">
+      <div class="ref-card-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="ref-card-week">${w.week} · ${w.date}</div>
+      <div class="ref-card-title">${w.title}</div>
+      <p class="ref-card-excerpt">${w.excerpt}</p>
+      <div class="ref-card-cta">Open reflection →</div>
+    </div>
+  `).join('');
+}
+
+/* ── NAVIGATION ── */
+function showSection(id, tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.pn-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  tab.classList.add('active');
+  window.scrollTo({ top: document.querySelector('.primary-nav').offsetTop - 2, behavior:'smooth' });
+  setTimeout(() => { revealAll(); animateBars(); }, 150);
+}
+
+/* ── MODAL ── */
+function openModal(i) {
+  const w = weeks[i];
+  document.getElementById('mw').textContent = w.week;
+  document.getElementById('mt').textContent = w.title;
+  document.getElementById('md').textContent = w.date;
+  document.getElementById('mb').innerHTML = w.body;
+  document.getElementById('modal-box').scrollTop = 0;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeOuter(e) {
+  if (e.target === document.getElementById('overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ── REVEAL ── */
+function revealAll() {
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('in'), i * 70);
+  });
+}
+
+function animateBars() {
+  document.querySelectorAll('.sp-fill').forEach(b => {
+    b.style.width = b.dataset.w + '%';
+    setTimeout(() => b.classList.add('loaded'), 1500);
+  });
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08 });
+
+/* ── INIT ── */
+buildTimeline();
+buildRefGrid();
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+setTimeout(revealAll, 300);
+setTimeout(animateBars, 500);
+</script>
+</body>
+</html>
